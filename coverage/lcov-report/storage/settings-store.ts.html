@@ -1,0 +1,355 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for storage/settings-store.ts</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../index.html">All files</a> / <a href="index.html">storage</a> settings-store.ts</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>0/71</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">0% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>0/71</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line low'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a>
+<a name='L21'></a><a href='#L21'>21</a>
+<a name='L22'></a><a href='#L22'>22</a>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a>
+<a name='L40'></a><a href='#L40'>40</a>
+<a name='L41'></a><a href='#L41'>41</a>
+<a name='L42'></a><a href='#L42'>42</a>
+<a name='L43'></a><a href='#L43'>43</a>
+<a name='L44'></a><a href='#L44'>44</a>
+<a name='L45'></a><a href='#L45'>45</a>
+<a name='L46'></a><a href='#L46'>46</a>
+<a name='L47'></a><a href='#L47'>47</a>
+<a name='L48'></a><a href='#L48'>48</a>
+<a name='L49'></a><a href='#L49'>49</a>
+<a name='L50'></a><a href='#L50'>50</a>
+<a name='L51'></a><a href='#L51'>51</a>
+<a name='L52'></a><a href='#L52'>52</a>
+<a name='L53'></a><a href='#L53'>53</a>
+<a name='L54'></a><a href='#L54'>54</a>
+<a name='L55'></a><a href='#L55'>55</a>
+<a name='L56'></a><a href='#L56'>56</a>
+<a name='L57'></a><a href='#L57'>57</a>
+<a name='L58'></a><a href='#L58'>58</a>
+<a name='L59'></a><a href='#L59'>59</a>
+<a name='L60'></a><a href='#L60'>60</a>
+<a name='L61'></a><a href='#L61'>61</a>
+<a name='L62'></a><a href='#L62'>62</a>
+<a name='L63'></a><a href='#L63'>63</a>
+<a name='L64'></a><a href='#L64'>64</a>
+<a name='L65'></a><a href='#L65'>65</a>
+<a name='L66'></a><a href='#L66'>66</a>
+<a name='L67'></a><a href='#L67'>67</a>
+<a name='L68'></a><a href='#L68'>68</a>
+<a name='L69'></a><a href='#L69'>69</a>
+<a name='L70'></a><a href='#L70'>70</a>
+<a name='L71'></a><a href='#L71'>71</a>
+<a name='L72'></a><a href='#L72'>72</a>
+<a name='L73'></a><a href='#L73'>73</a>
+<a name='L74'></a><a href='#L74'>74</a>
+<a name='L75'></a><a href='#L75'>75</a>
+<a name='L76'></a><a href='#L76'>76</a>
+<a name='L77'></a><a href='#L77'>77</a>
+<a name='L78'></a><a href='#L78'>78</a>
+<a name='L79'></a><a href='#L79'>79</a>
+<a name='L80'></a><a href='#L80'>80</a>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a></td><td class="line-coverage quiet"><span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js"><span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >// ============================================================</span></span></span>
+// Settings (SettingsV2) — plaintext, non-sensitive, key 'settings'.
+// ============================================================
+&nbsp;
+import { DEFAULT_SETTINGS_V2, SCHEMA_VERSION, type SettingsV2 } from '../types/model';
+import { isBool, isInt, isObj, oneOf, type Obj } from '../profiles/guards';
+import { kvGet, LOCAL_KEYS, type KVArea } from './kv';
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export const THEMES = ['system', 'light', 'dark'] as const;</span>
+<span class="cstat-no" title="statement not covered" >export const TATKAL_CLASS_TYPES = ['AC', 'NonAC'] as const;</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >function cloneDefaults(): SettingsV2 {</span>
+<span class="cstat-no" title="statement not covered" >  return JSON.parse(JSON.stringify(DEFAULT_SETTINGS_V2)) as SettingsV2;</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >function validMinutesList(x: unknown): x is number[] {</span>
+<span class="cstat-no" title="statement not covered" >  return (</span>
+<span class="cstat-no" title="statement not covered" >    Array.isArray(x) &amp;&amp;</span>
+<span class="cstat-no" title="statement not covered" >    x.length &gt;= 1 &amp;&amp;</span>
+<span class="cstat-no" title="statement not covered" >    x.length &lt;= 4 &amp;&amp;</span>
+<span class="cstat-no" title="statement not covered" >    x.every((m) =&gt; isInt(m, 1, 120)) &amp;&amp;</span>
+<span class="cstat-no" title="statement not covered" >    new Set(x).size === x.length</span>
+  );
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+/** Lenient: any missing/invalid field falls back to its default. Never throws. */
+<span class="cstat-no" title="statement not covered" >export function normalizeSettings(raw: unknown): SettingsV2 {</span>
+<span class="cstat-no" title="statement not covered" >  const s = cloneDefaults();</span>
+<span class="cstat-no" title="statement not covered" >  if (!isObj(raw)) return s;</span>
+<span class="cstat-no" title="statement not covered" >  const fol = isObj(raw.fillOnLoad) ? raw.fillOnLoad : {};</span>
+<span class="cstat-no" title="statement not covered" >  for (const k of ['login', 'search', 'passenger'] as const) if (isBool(fol[k])) s.fillOnLoad[k] = fol[k];</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(raw.highlightPreferredTrains)) s.highlightPreferredTrains = raw.highlightPreferredTrains;</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(raw.showFillPreview)) s.showFillPreview = raw.showFillPreview;</span>
+<span class="cstat-no" title="statement not covered" >  const ca = isObj(raw.captchaAlert) ? raw.captchaAlert : {};</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(ca.enabled)) s.captchaAlert.enabled = ca.enabled;</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(ca.sound)) s.captchaAlert.sound = ca.sound;</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(raw.notificationsEnabled)) s.notificationsEnabled = raw.notificationsEnabled;</span>
+<span class="cstat-no" title="statement not covered" >  if (isInt(raw.autoLockMinutes, 0, 1440)) s.autoLockMinutes = raw.autoLockMinutes;</span>
+<span class="cstat-no" title="statement not covered" >  const t = isObj(raw.tatkal) ? raw.tatkal : {};</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(t.remindersEnabled)) s.tatkal.remindersEnabled = t.remindersEnabled;</span>
+<span class="cstat-no" title="statement not covered" >  if (validMinutesList(t.remindMinutesBefore)) s.tatkal.remindMinutesBefore = [...t.remindMinutesBefore];</span>
+<span class="cstat-no" title="statement not covered" >  if (oneOf(t.classType, TATKAL_CLASS_TYPES)) s.tatkal.classType = t.classType;</span>
+<span class="cstat-no" title="statement not covered" >  if (isBool(raw.debugLogging)) s.debugLogging = raw.debugLogging;</span>
+<span class="cstat-no" title="statement not covered" >  if (oneOf(raw.theme, THEMES)) s.theme = raw.theme;</span>
+<span class="cstat-no" title="statement not covered" >  return s;</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+/** Strict validation for SAVE_SETTINGS. Returns a list of error paths. */
+<span class="cstat-no" title="statement not covered" >export function validateSettings(raw: unknown): string[] {</span>
+<span class="cstat-no" title="statement not covered" >  const errs: string[] = [];</span>
+<span class="cstat-no" title="statement not covered" >  if (!isObj(raw)) return ['settings'];</span>
+<span class="cstat-no" title="statement not covered" >  if (raw.v !== SCHEMA_VERSION) errs.push('v');</span>
+<span class="cstat-no" title="statement not covered" >  const fol: Obj = isObj(raw.fillOnLoad) ? raw.fillOnLoad : {};</span>
+<span class="cstat-no" title="statement not covered" >  if (!isObj(raw.fillOnLoad)) errs.push('fillOnLoad');</span>
+<span class="cstat-no" title="statement not covered" >  for (const k of ['login', 'search', 'passenger']) if (!isBool(fol[k])) errs.push(`fillOnLoad.${k}`);</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(raw.highlightPreferredTrains)) errs.push('highlightPreferredTrains');</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(raw.showFillPreview)) errs.push('showFillPreview');</span>
+<span class="cstat-no" title="statement not covered" >  const ca: Obj = isObj(raw.captchaAlert) ? raw.captchaAlert : {};</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(ca.enabled)) errs.push('captchaAlert.enabled');</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(ca.sound)) errs.push('captchaAlert.sound');</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(raw.notificationsEnabled)) errs.push('notificationsEnabled');</span>
+<span class="cstat-no" title="statement not covered" >  if (!isInt(raw.autoLockMinutes, 0, 1440)) errs.push('autoLockMinutes');</span>
+<span class="cstat-no" title="statement not covered" >  const t: Obj = isObj(raw.tatkal) ? raw.tatkal : {};</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(t.remindersEnabled)) errs.push('tatkal.remindersEnabled');</span>
+<span class="cstat-no" title="statement not covered" >  if (!validMinutesList(t.remindMinutesBefore)) errs.push('tatkal.remindMinutesBefore');</span>
+<span class="cstat-no" title="statement not covered" >  if (!oneOf(t.classType, TATKAL_CLASS_TYPES)) errs.push('tatkal.classType');</span>
+<span class="cstat-no" title="statement not covered" >  if (!isBool(raw.debugLogging)) errs.push('debugLogging');</span>
+<span class="cstat-no" title="statement not covered" >  if (!oneOf(raw.theme, THEMES)) errs.push('theme');</span>
+<span class="cstat-no" title="statement not covered" >  return errs;</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export function isSettingsV2(raw: unknown): boolean {</span>
+<span class="cstat-no" title="statement not covered" >  return isObj(raw) &amp;&amp; raw.v === SCHEMA_VERSION;</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >export class SettingsStore {</span>
+<span class="cstat-no" title="statement not covered" >  constructor(private readonly local: KVArea) {}</span>
+&nbsp;
+<span class="cstat-no" title="statement not covered" >  async get(): Promise&lt;SettingsV2&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    const raw = await kvGet&lt;unknown&gt;(this.local, LOCAL_KEYS.settings);</span>
+<span class="cstat-no" title="statement not covered" >    return isSettingsV2(raw) ? normalizeSettings(raw) : cloneDefaults();</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+&nbsp;
+  /** Persists a normalized copy (unknown fields dropped). Caller validates first. */
+<span class="cstat-no" title="statement not covered" >  async save(settings: SettingsV2): Promise&lt;SettingsV2&gt; {</span>
+<span class="cstat-no" title="statement not covered" >    const clean = normalizeSettings(settings);</span>
+<span class="cstat-no" title="statement not covered" >    await this.local.set({ [LOCAL_KEYS.settings]: clean });</span>
+<span class="cstat-no" title="statement not covered" >    return clean;</span>
+<span class="cstat-no" title="statement not covered" >  }</span>
+<span class="cstat-no" title="statement not covered" >}</span>
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-19T07:22:51.877Z
+            </div>
+        <script src="../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../sorter.js"></script>
+        <script src="../block-navigation.js"></script>
+    </body>
+</html>
+    
