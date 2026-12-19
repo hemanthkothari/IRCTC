@@ -1,23 +1,42 @@
 {
   "name": "irctc-booking-extension",
   "version": "1.0.0",
-  "description": "Chrome/Edge Manifest V3 browser extension for IRCTC booking assistance",
+  "description": "IRCTC Booking Co-pilot: a Chrome MV3 extension that fills IRCTC booking forms from your saved profiles. You stay in control.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
-    "build": "vite build && BUILD_TARGET=content vite build && BUILD_TARGET=service-worker vite build",
-    "build:popup": "vite build",
-    "build:content": "BUILD_TARGET=content vite build",
-    "build:sw": "BUILD_TARGET=service-worker vite build",
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "icons": "node scripts/generate-icons.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "package": "node scripts/package.mjs",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.9.0",
     "@testing-library/preact": "^3.2.4",
+    "@types/chrome": "^0.3.10",
+    "@vitest/coverage-v8": "^2.1.9",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "fast-check": "^3.22.0",
+    "globals": "^17.15.0",
     "jsdom": "^25.0.1",
+    "prettier": "^3.10.3",
     "typescript": "^5.6.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
   },

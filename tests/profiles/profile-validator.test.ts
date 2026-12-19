@@ -1,239 +1,138 @@
+// @vitest-environment node
 import { describe, it, expect } from 'vitest';
+import fc from 'fast-check';
 import {
-  validateProfile,
+  normalizePassenger,
+  validateGlobals,
+  validateIdProof,
   validatePassenger,
-  validateStation,
-  validateIDProof,
+  validateProfileV2,
+  isValidDate,
 } from '../../src/profiles/profile-validator';
-import type { BookingProfile, Passenger, Station, IDProof } from '../../src/types/index';
+import { defaultGlobals } from '../../src/vault/vault-data';
+import { passenger, profile } from './fixtures';
 
-// --- Helpers ---
-
-function makeValidPassenger(overrides: Partial<Passenger> = {}): Passenger {
-  return {
-    name: 'John Doe',
-    age: 30,
-    gender: 'Male',
-    berthPreference: 'Lower',
-    foodChoice: 'Veg',
-    ...overrides,
-  };
-}
-
-function makeValidProfile(overrides: Partial<BookingProfile> = {}): BookingProfile {
-  return {
-    id: 'test-id',
-    name: 'My Profile',
-    isDefault: false,
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
-    passengers: [makeValidPassenger()],
-    journey: {
-      sourceStation: { name: 'NEW DELHI', code: 'NDLS' },
-      destinationStation: { name: 'MUMBAI CENTRAL', code: 'MMCT' },
-      preferredClass: '3A',
-      preferredQuota: 'General',
-    },
-    preferredTrains: [],
-    contact: { mobile: '9876543210', email: 'test@example.com' },
-    payment: { method: 'UPI' },
-    ...overrides,
-  };
-}
-
-// --- validateProfile ---
-
-describe('validateProfile', () => {
-  it('returns valid for a complete profile', () => {
-    const result = validateProfile(makeValidProfile());
-    expect(result.valid).toBe(true);
-    expect(result.errors).toHaveLength(0);
-  });
-
-  it('rejects profile with empty name', () => {
-    const result = validateProfile(makeValidProfile({ name: '' }));
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.field === 'name')).toBe(true);
-  });
-
-  it('rejects profile with whitespace-only name', () => {
-    const result = validateProfile(makeValidProfile({ name: '   ' }));
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.field === 'name')).toBe(true);
-  });
-
-  it('rejects profile with no passengers', () => {
-    const result = validateProfile(makeValidProfile({ passengers: [] }));
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.field === 'passengers')).toBe(true);
-  });
-
-  it('rejects profile with more than 6 passengers', () => {
-    const passengers = Array.from({ length: 7 }, () => makeValidPassenger());
-    const result = validateProfile(makeValidProfile({ passengers }));
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.message.includes('Maximum 6'))).toBe(true);
-  });
-
-  it('accepts profile with exactly 6 passengers', () => {
-    const passengers = Array.from({ length: 6 }, () => makeValidPassenger());
-    const result = validateProfile(makeValidProfile({ passengers }));
-    expect(result.valid).toBe(true);
-  });
-
-  it('propagates passenger validation errors', () => {
-    const result = validateProfile(
-      makeValidProfile({ passengers: [makeValidPassenger({ name: '' })] })
-    );
-    expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.passengerIndex === 0 && e.field === 'name')).toBe(true);
-  });
-
-  it('accepts profile with empty source station (stations are optional)', () => {
-    const profile = makeValidProfile();
-    profile.journey.sourceStation = { name: '', code: 'NDLS' };
-    const result = validateProfile(profile);
-    expect(result.valid).toBe(true);
-  });
-
-  it('accepts profile with empty destination station (stations are optional)', () => {
-    const profile = makeValidProfile();
-    profile.journey.destinationStation = { name: 'MUMBAI', code: '' };
-    const result = validateProfile(profile);
-    expect(result.valid).toBe(true);
-  });
-});
-
-// --- validatePassenger ---
+const fields = (errs: { field: string }[]) => errs.map((e) => e.field);
 
 describe('validatePassenger', () => {
-  it('returns no errors for a valid passenger', () => {
-    const errors = validatePassenger(makeValidPassenger(), 0);
-    expect(errors).toHaveLength(0);
+  it('accepts a valid passenger', () => expect(validatePassenger(passenger())).toEqual([]));
+  it.each([
+    ['AB', false],
+    ['Abc', true],
+    ['A. B. Kumar', true],
+    ['Seventeen letters', false],
+    ['Ravi2', false],
+    ['...', false],
+  ])('name %s valid=%s', (name, ok) => {
+    expect(fields(validatePassenger(passenger({ name }))).includes('name')).toBe(!ok);
   });
-
-  it('requires passenger name', () => {
-    const errors = validatePassenger(makeValidPassenger({ name: '' }), 0);
-    expect(errors.some(e => e.field === 'name')).toBe(true);
+  it('age 0–125 integers only', () => {
+    for (const age of [0, 5, 125]) expect(validatePassenger(passenger({ age }))).toEqual([]);
+    for (const age of [-1, 126, 3.5, NaN])
+      expect(fields(validatePassenger(passenger({ age })))).toContain('age');
   });
-
-  it('requires passenger gender', () => {
-    const errors = validatePassenger(makeValidPassenger({ gender: '' as any }), 0);
-    expect(errors.some(e => e.field === 'gender')).toBe(true);
+  it('rejects non-objects and bad enums', () => {
+    expect(validatePassenger(null)).toHaveLength(1);
+    expect(fields(validatePassenger({ ...passenger(), gender: 'X' }))).toContain('gender');
+    expect(fields(validatePassenger({ ...passenger(), foodChoice: 'Pizza' }))).toContain('foodChoice');
   });
-
-  it('rejects age below 0', () => {
-    const errors = validatePassenger(makeValidPassenger({ age: -1 }), 0);
-    expect(errors.some(e => e.field === 'age')).toBe(true);
+  it('age < 5 forces No Berth Required on normalisation', () => {
+    const n = normalizePassenger(passenger({ age: 3, berthPreference: 'Upper' }) as never, 'x', 9);
+    expect(n.berthPreference).toBe('No Berth Required');
+    expect(normalizePassenger(passenger({ age: 5 }) as never, 'x', 9).berthPreference).toBe('Lower');
   });
-
-  it('rejects age above 125', () => {
-    const errors = validatePassenger(makeValidPassenger({ age: 126 }), 0);
-    expect(errors.some(e => e.field === 'age')).toBe(true);
-  });
-
-  it('rejects age 0 (minimum is 1)', () => {
-    const errors = validatePassenger(
-      makeValidPassenger({ age: 0, berthPreference: 'No Berth Required' }),
-      0
-    );
-    expect(errors.some(e => e.field === 'age')).toBe(true);
-  });
-
-  it('rejects age 125 (maximum is 95)', () => {
-    const errors = validatePassenger(makeValidPassenger({ age: 125 }), 0);
-    expect(errors.some(e => e.field === 'age')).toBe(true);
-  });
-
-  it('rejects child under 5 without "No Berth Required"', () => {
-    const errors = validatePassenger(
-      makeValidPassenger({ age: 3, berthPreference: 'Lower' }),
-      0
-    );
-    expect(errors.some(e => e.field === 'berthPreference')).toBe(true);
-  });
-
-  it('accepts child under 5 with "No Berth Required"', () => {
-    const errors = validatePassenger(
-      makeValidPassenger({ age: 3, berthPreference: 'No Berth Required' }),
-      0
-    );
-    expect(errors).toHaveLength(0);
-  });
-
-  it('accepts any berth preference for age >= 5', () => {
-    const errors = validatePassenger(
-      makeValidPassenger({ age: 5, berthPreference: 'Upper' }),
-      0
-    );
-    expect(errors).toHaveLength(0);
-  });
-
-  it('includes passengerIndex in errors', () => {
-    const errors = validatePassenger(makeValidPassenger({ name: '' }), 2);
-    expect(errors[0].passengerIndex).toBe(2);
+  it('normalisation drops unknown keys', () => {
+    const n = normalizePassenger({ ...passenger(), password: 'x', evil: 1 } as never, 'x', 1);
+    expect(Object.keys(n).sort()).toEqual([
+      'age',
+      'berthPreference',
+      'foodChoice',
+      'gender',
+      'id',
+      'idProof',
+      'name',
+      'nationality',
+      'updatedAt',
+    ]);
   });
 });
 
-// --- validateStation ---
-
-describe('validateStation', () => {
-  it('returns no errors for a valid station', () => {
-    const errors = validateStation({ name: 'NEW DELHI', code: 'NDLS' });
-    expect(errors).toHaveLength(0);
-  });
-
-  it('requires station name', () => {
-    const errors = validateStation({ name: '', code: 'NDLS' });
-    expect(errors.some(e => e.field === 'name')).toBe(true);
-  });
-
-  it('requires station code', () => {
-    const errors = validateStation({ name: 'NEW DELHI', code: '' });
-    expect(errors.some(e => e.field === 'code')).toBe(true);
-  });
-
-  it('rejects whitespace-only name', () => {
-    const errors = validateStation({ name: '   ', code: 'NDLS' });
-    expect(errors.some(e => e.field === 'name')).toBe(true);
-  });
-
-  it('rejects whitespace-only code', () => {
-    const errors = validateStation({ name: 'NEW DELHI', code: '   ' });
-    expect(errors.some(e => e.field === 'code')).toBe(true);
+describe('ID proof formats', () => {
+  it.each([
+    ['Aadhaar', '123412341234', true],
+    ['Aadhaar', '1234 1234 1234', true],
+    ['Aadhaar', '1234', false],
+    ['PAN Card', 'ABCDE1234F', true],
+    ['PAN Card', 'abcde1234f', true],
+    ['PAN Card', 'ABCD1234F', false],
+    ['Passport', 'K1234567', true],
+    ['Passport', 'K123456', false],
+    ['Voter ID', 'ABC1234567', true],
+    ['Voter ID', 'AB1234567', false],
+    ['Driving License', 'MH12 20110012345', true],
+    ['Driving License', 'x', false],
+  ])('%s %s → %s', (type, number, ok) => {
+    expect(validateIdProof({ type, number }).length === 0).toBe(ok);
   });
 });
 
-// --- validateIDProof ---
-
-describe('validateIDProof', () => {
-  it('returns no errors when tatkalMode is false and no ID proof', () => {
-    const errors = validateIDProof(undefined, false);
-    expect(errors).toHaveLength(0);
+describe('validateProfileV2', () => {
+  const known = new Set(['p1', 'p2']);
+  it('accepts a valid profile', () => expect(validateProfileV2(profile(), known)).toEqual([]));
+  it('1–6 passengers, known + unique', () => {
+    expect(fields(validateProfileV2(profile({ passengerIds: [] }), known))).toContain('passengerIds');
+    expect(fields(validateProfileV2(profile({ passengerIds: ['p1', 'p1'] }), known))).toContain(
+      'passengerIds',
+    );
+    expect(fields(validateProfileV2(profile({ passengerIds: ['zz'] }), known))).toContain('passengerIds');
+    expect(
+      fields(validateProfileV2(profile({ passengerIds: ['1', '2', '3', '4', '5', '6', '7'] }))),
+    ).toContain('passengerIds');
   });
-
-  it('returns no errors when tatkalMode is false even with ID proof', () => {
-    const errors = validateIDProof({ type: 'Aadhaar', number: '1234' }, false);
-    expect(errors).toHaveLength(0);
+  it('station codes 1–5 uppercase letters, distinct', () => {
+    const bad = profile();
+    bad.journey.sourceStation.code = 'ndls';
+    expect(fields(validateProfileV2(bad, known))).toContain('journey.sourceStation.code');
+    const same = profile();
+    same.journey.destinationStation.code = 'NDLS';
+    expect(fields(validateProfileV2(same, known))).toContain('journey.destinationStation.code');
   });
-
-  it('requires ID proof when tatkalMode is true', () => {
-    const errors = validateIDProof(undefined, true);
-    expect(errors.some(e => e.field === 'idProof')).toBe(true);
+  it('mobile, email, trains, date', () => {
+    expect(
+      fields(validateProfileV2(profile({ contact: { mobile: '5123456789', email: '' } }), known)),
+    ).toContain('contact.mobile');
+    expect(validateProfileV2(profile({ contact: { mobile: '9123456789', email: 'a@b.in' } }), known)).toEqual(
+      [],
+    );
+    expect(fields(validateProfileV2(profile({ contact: { mobile: '', email: 'nope' } }), known))).toContain(
+      'contact.email',
+    );
+    expect(fields(validateProfileV2(profile({ preferredTrains: ['1234'] }), known))).toContain(
+      'preferredTrains',
+    );
+    expect(isValidDate('29/02/2028')).toBe(true);
+    expect(isValidDate('30/02/2028')).toBe(false);
   });
+});
 
-  it('requires ID type when tatkalMode is true', () => {
-    const errors = validateIDProof({ type: '' as any, number: '1234' }, true);
-    expect(errors.some(e => e.field === 'idProof.type')).toBe(true);
+describe('validateGlobals', () => {
+  it('defaults are valid; bad username flagged', () => {
+    expect(validateGlobals(defaultGlobals())).toEqual([]);
+    expect(fields(validateGlobals({ ...defaultGlobals(), irctcUsername: 'has space' }))).toContain(
+      'irctcUsername',
+    );
   });
+});
 
-  it('requires ID number when tatkalMode is true', () => {
-    const errors = validateIDProof({ type: 'Aadhaar', number: '' }, true);
-    expect(errors.some(e => e.field === 'idProof.number')).toBe(true);
-  });
-
-  it('accepts complete ID proof in tatkal mode', () => {
-    const errors = validateIDProof({ type: 'Passport', number: 'AB1234567' }, true);
-    expect(errors).toHaveLength(0);
+describe('property: random valid passengers validate', () => {
+  it('holds', () => {
+    const name = fc
+      .stringMatching(/^[A-Za-z][A-Za-z .]{2,15}$/)
+      .filter((n) => n.trim().replace(/\s+/g, ' ').length >= 3);
+    fc.assert(
+      fc.property(name, fc.integer({ min: 0, max: 125 }), (n, age) => {
+        expect(validatePassenger(passenger({ name: n, age }))).toEqual([]);
+      }),
+    );
   });
 });
