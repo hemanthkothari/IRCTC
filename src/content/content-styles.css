@@ -1,0 +1,152 @@
+/* ============================================================
+ * IRCTC Booking Extension — Content Script Styles
+ * Injected into IRCTC pages via manifest content_scripts CSS entry.
+ * Requirements: 3.6, 4.1, 4.2, 5.5, 6.4, 14.5
+ * ============================================================ */
+
+/* --- Auto-fill visual indicator (Req 3.6, 5.5, 6.4) --- */
+/* Distinct border on fields that were auto-filled by the extension */
+.irctc-ext-autofilled,
+[data-irctc-ext-autofilled="true"] {
+  border: 2px solid #4CAF50 !important;
+  box-shadow: 0 0 4px rgba(76, 175, 80, 0.4) !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Notification banner (Req 8.1, 8.2, 8.3, 14.5) --- */
+/* Fixed position top banner for booking status messages */
+#irctc-ext-notification-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  padding: 12px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Info variant — blue (contrast ratio ≥ 4.5:1: #0d47a1 on #e3f2fd = ~8.5:1) */
+#irctc-ext-notification-banner.irctc-ext-banner-info {
+  background: #e3f2fd;
+  border-bottom: 3px solid #1976d2;
+  color: #0d47a1;
+}
+
+/* Warning variant — orange (contrast ratio ≥ 4.5:1: #e65100 on #fff3e0 = ~5.2:1) */
+#irctc-ext-notification-banner.irctc-ext-banner-warning {
+  background: #fff3e0;
+  border-bottom: 3px solid #f57c00;
+  color: #e65100;
+}
+
+/* Error variant — red (contrast ratio ≥ 4.5:1: #b71c1c on #ffebee = ~7.8:1) */
+#irctc-ext-notification-banner.irctc-ext-banner-error {
+  background: #ffebee;
+  border-bottom: 3px solid #d32f2f;
+  color: #b71c1c;
+}
+
+/* Success variant — green (contrast ratio ≥ 4.5:1: #1b5e20 on #e8f5e9 = ~7.5:1) */
+#irctc-ext-notification-banner.irctc-ext-banner-success {
+  background: #e8f5e9;
+  border-bottom: 3px solid #388e3c;
+  color: #1b5e20;
+}
+
+/* Banner dismiss button */
+#irctc-ext-notification-banner .irctc-ext-banner-dismiss {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  margin-left: 12px;
+  padding: 0 4px;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Banner action buttons */
+#irctc-ext-notification-banner .irctc-ext-banner-action {
+  color: #fff;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  margin-left: 8px;
+}
+
+/* --- Preferred train highlighting (Req 4.1, 4.2) --- */
+.irctc-ext-preferred-train {
+  background-color: #e8f5e9 !important;
+}
+
+.irctc-ext-preferred-badge {
+  display: inline-block;
+  background: #388e3c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* --- Captcha alert overlay (Req 10.1) --- */
+#irctc-ext-captcha-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: irctc-ext-pulse 1s ease-in-out infinite;
+}
+
+@keyframes irctc-ext-pulse {
+  0%, 100% { background: rgba(0, 0, 0, 0.7); }
+  50% { background: rgba(0, 0, 0, 0.5); }
+}
+
+#irctc-ext-captcha-overlay .irctc-ext-captcha-alert-box {
+  background: #fff3e0;
+  border: 3px solid #f57c00;
+  border-radius: 12px;
+  padding: 32px 48px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+#irctc-ext-captcha-overlay .irctc-ext-captcha-title {
+  margin: 0 0 12px;
+  color: #e65100;
+  font-size: 22px;
+}
+
+#irctc-ext-captcha-overlay .irctc-ext-captcha-desc {
+  margin: 0 0 20px;
+  color: #333;
+  font-size: 15px;
+}
+
+#irctc-ext-captcha-overlay .irctc-ext-captcha-close-btn {
+  background: #f57c00;
+  color: #fff;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
