@@ -1,0 +1,27 @@
+{
+  "name": "irctc-booking-extension",
+  "version": "1.0.0",
+  "description": "Chrome/Edge Manifest V3 browser extension for IRCTC booking assistance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && BUILD_TARGET=content vite build && BUILD_TARGET=service-worker vite build",
+    "build:popup": "vite build",
+    "build:content": "BUILD_TARGET=content vite build",
+    "build:sw": "BUILD_TARGET=service-worker vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.9.0",
+    "@testing-library/preact": "^3.2.4",
+    "fast-check": "^3.22.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "preact": "^10.24.3"
+  }
+}
